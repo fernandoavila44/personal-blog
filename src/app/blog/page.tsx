@@ -35,10 +35,10 @@ export default function BlogPage() {
     const query = search.trim().toLowerCase();
     const filteredPosts = query
         ? byCategory.filter(
-              (post) =>
-                  post.title.toLowerCase().includes(query) ||
-                  post.excerpt.toLowerCase().includes(query)
-          )
+                (post) =>
+                    post.title.toLowerCase().includes(query) ||
+                    post.excerpt.toLowerCase().includes(query)
+            )
         : byCategory;
 
     // 3. Paginación

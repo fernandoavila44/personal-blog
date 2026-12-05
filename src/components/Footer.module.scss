@@ -2,7 +2,7 @@
 @import '../styles/mixins';
 
 .footer {
-    background-color: $text-primary;
+    background-color: $footer-bg;
     color: white;
     margin-top: auto;
     padding: $spacing-3xl 0 $spacing-lg;
@@ -37,7 +37,7 @@
     }
 
     p {
-        color: $text-light;
+        color: $footer-text-muted;
         line-height: 1.6;
     }
 }
@@ -47,7 +47,7 @@
     gap: $spacing-sm;
 
     a {
-        color: $text-light;
+        color: $footer-text-muted;
         @include transition(color);
 
         &:hover {
@@ -61,7 +61,7 @@
     gap: $spacing-md;
 
     a {
-        color: $text-light;
+        color: $footer-text-muted;
         @include transition(color, transform);
 
         &:hover {
@@ -77,7 +77,7 @@
     text-align: center;
 
     p {
-        color: $text-light;
+        color: $footer-text-muted;
         font-size: $font-size-sm;
     }
 }

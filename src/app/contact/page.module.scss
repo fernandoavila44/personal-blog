@@ -1,0 +1,102 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.contactPage {
+    padding: $spacing-3xl 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+}
+
+.form {
+    @include flex(column, flex-start, stretch);
+    gap: $spacing-lg;
+    margin-top: $spacing-xl;
+    padding: $spacing-xl;
+    background-color: $surface;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
+
+    button {
+        align-self: flex-start;
+    }
+}
+
+.field {
+    @include flex(column, flex-start, stretch);
+    gap: $spacing-xs;
+
+    label {
+        font-weight: 600;
+        color: $text-primary;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: $spacing-sm $spacing-md;
+        border: 1px solid $border-color;
+        border-radius: $radius-md;
+        background-color: $background-light;
+        color: $text-primary;
+        font-family: inherit;
+        font-size: $font-size-base;
+        @include transition(border-color, box-shadow);
+
+        &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+        }
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    .invalid {
+        border-color: $error-color;
+
+        &:focus {
+            border-color: $error-color;
+            box-shadow: 0 0 0 3px rgba($error-color, 0.2);
+        }
+    }
+}
+
+.counter {
+    align-self: flex-end;
+    font-size: $font-size-xs;
+    color: $text-light;
+}
+
+.error {
+    color: $error-color;
+    font-size: $font-size-sm;
+}
+
+.success {
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    background-color: rgba($success-color, 0.12);
+    border: 1px solid $success-color;
+    color: $success-color;
+    font-weight: 600;
+    animation: pop-in $transition-base;
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

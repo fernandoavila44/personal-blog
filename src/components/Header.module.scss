@@ -2,7 +2,7 @@
 @import '../styles/mixins';
 
 .header {
-    background-color: white;
+    background-color: $surface;
     box-shadow: $shadow-sm;
     position: sticky;
     top: 0;
@@ -15,12 +15,20 @@
     margin: 0 auto;
     padding: 0 $spacing-lg;
     @include flex(row, space-between, center);
-    height: 70px;
+    min-height: 70px;
+    padding-top: $spacing-sm;
+    padding-bottom: $spacing-sm;
+    gap: $spacing-md;
 }
 
 .logo {
     h1 {
-        font-size: $font-size-xl;
+        font-size: $font-size-lg;
+        white-space: nowrap;
+
+        @include respond-to('md') {
+            font-size: $font-size-xl;
+        }
         color: $primary-color;
         margin: 0;
         font-family: $font-family-heading;
@@ -34,13 +42,22 @@
 
 .nav {
     @include flex(row, flex-end, center);
-    gap: $spacing-xl;
+    gap: $spacing-sm $spacing-md;
+    flex-wrap: wrap;
+
+    @include respond-to('md') {
+        gap: $spacing-xl;
+    }
 }
 
 .navLink {
     color: $text-secondary;
     font-weight: 500;
-    font-size: $font-size-base;
+    font-size: $font-size-sm;
+
+    @include respond-to('md') {
+        font-size: $font-size-base;
+    }
     position: relative;
     @include transition(color);
 

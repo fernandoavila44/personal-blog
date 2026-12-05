@@ -1,0 +1,136 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.commentSection {
+    margin-top: $spacing-3xl;
+    padding-top: $spacing-xl;
+    border-top: 1px solid $border-color;
+}
+
+.title {
+    margin-bottom: $spacing-lg;
+}
+
+.count {
+    color: $text-light;
+    font-weight: 400;
+}
+
+.form {
+    @include flex(column, flex-start, stretch);
+    gap: $spacing-md;
+    margin-bottom: $spacing-xl;
+
+    button {
+        align-self: flex-start;
+    }
+}
+
+.input,
+.textarea {
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    background-color: $surface;
+    color: $text-primary;
+    font-family: inherit;
+    font-size: $font-size-base;
+    @include transition(border-color, box-shadow);
+
+    &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+    }
+}
+
+.textarea {
+    resize: vertical;
+}
+
+.error {
+    color: $error-color;
+    font-size: $font-size-sm;
+    margin: 0;
+}
+
+.list {
+    @include flex(column, flex-start, stretch);
+    gap: $spacing-md;
+}
+
+.empty {
+    text-align: center;
+    padding: $spacing-xl;
+    background-color: $background-gray;
+    border-radius: $radius-md;
+}
+
+.comment {
+    background-color: $background-gray;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    padding: $spacing-md $spacing-lg;
+    animation: fade-in $transition-base;
+}
+
+.commentHeader {
+    @include flex(row, flex-start, center);
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+}
+
+.avatar {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    color: white;
+    font-weight: 700;
+}
+
+.author {
+    display: block;
+    color: $text-primary;
+}
+
+.date {
+    font-size: $font-size-xs;
+    color: $text-light;
+}
+
+.delete {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: $text-light;
+    cursor: pointer;
+    font-size: $font-size-sm;
+    padding: $spacing-xs;
+    @include transition(color);
+
+    &:hover {
+        color: $error-color;
+    }
+}
+
+.text {
+    margin: 0;
+    white-space: pre-wrap;
+    color: $text-primary;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

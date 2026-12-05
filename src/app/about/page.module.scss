@@ -1,0 +1,131 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.aboutPage {
+    padding: $spacing-3xl 0;
+}
+
+.hero {
+    @include flex(column, center, center);
+    gap: $spacing-lg;
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+
+    @include respond-to('md') {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+    }
+}
+
+.avatar {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    color: white;
+    font-size: $font-size-3xl;
+    font-weight: 700;
+    font-family: $font-family-heading;
+    box-shadow: $shadow-lg;
+}
+
+.name {
+    margin-bottom: $spacing-xs;
+}
+
+.role {
+    font-size: $font-size-xl;
+    color: $primary-color;
+    font-weight: 600;
+    margin-bottom: $spacing-xs;
+}
+
+.location {
+    color: $text-light;
+    margin: 0;
+}
+
+.grid {
+    @include grid(1, $spacing-lg);
+
+    @include respond-to('lg') {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+.main,
+.sidebar {
+    @include flex(column, flex-start, stretch);
+    gap: $spacing-lg;
+}
+
+.card {
+    background-color: $surface;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-sm;
+
+    h2 {
+        font-size: $font-size-2xl;
+    }
+
+    h3 {
+        font-size: $font-size-lg;
+        margin-bottom: $spacing-sm;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.skills {
+    list-style: none;
+    margin: 0;
+    @include grid(2, $spacing-sm);
+
+    @include respond-to('sm') {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.skill {
+    margin: 0;
+    padding: $spacing-sm $spacing-md;
+    background-color: $background-gray;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    text-align: center;
+    font-weight: 600;
+    color: $text-primary;
+    @include hover-lift;
+
+    &:hover {
+        border-color: $primary-color;
+    }
+}
+
+.social {
+    @include flex(row, flex-start, center);
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+}
+
+.socialButton {
+    padding: $spacing-xs $spacing-md;
+    border-radius: $radius-md;
+    border: 1px solid $primary-color;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    @include transition(background-color, color);
+
+    &:hover {
+        background-color: $primary-color;
+        color: white;
+    }
+}

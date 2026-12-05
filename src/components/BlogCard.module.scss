@@ -2,7 +2,7 @@
 @import '../styles/mixins';
 
 .card {
-    background-color: white;
+    background-color: $surface;
     border-radius: $radius-lg;
     padding: $spacing-lg;
     box-shadow: $shadow-sm;
@@ -80,9 +80,45 @@
     }
 }
 
-/* TODO para estudiantes:
- * 1. Agregar estilos para la imagen del post
- * 2. Mejorar la animación con keyframes
- * 3. Agregar estilos para tags
- * 4. Crear variantes de card (featured, compact, etc.)
- */
+.author {
+    font-size: $font-size-sm;
+    color: $text-light;
+    margin-top: -$spacing-sm;
+}
+
+/* Animación de entrada */
+.card {
+    animation: card-in $transition-slow backwards;
+    position: relative;
+    overflow: hidden;
+
+    // Barra de color que aparece en hover
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, $primary-color, $secondary-color);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform $transition-base;
+    }
+
+    &:hover::before {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

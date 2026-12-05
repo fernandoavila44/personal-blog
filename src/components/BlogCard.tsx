@@ -8,9 +8,10 @@ interface BlogCardProps {
     date: string;
     category: string;
     readTime: string;
+    author?: string;
 }
 
-export default function BlogCard({ title, excerpt, slug, date, category, readTime }: BlogCardProps) {
+export default function BlogCard({ title, excerpt, slug, date, category, readTime, author }: BlogCardProps) {
     return (
         <article className={styles.card}>
             <div className={styles.header}>
@@ -26,11 +27,14 @@ export default function BlogCard({ title, excerpt, slug, date, category, readTim
 
             <p className={styles.excerpt}>{excerpt}</p>
 
+            {author && <p className={styles.author}>Por {author}</p>}
+
             <div className={styles.footer}>
-                <time className={styles.date}>{new Date(date).toLocaleDateString('es-ES', {
+                <time className={styles.date} dateTime={date}>{new Date(date).toLocaleDateString('es-ES', {
                     year: 'numeric',
                     month: 'long',
-                    day: 'numeric'
+                    day: 'numeric',
+                    timeZone: 'UTC',
                 })}</time>
 
                 <Link href={`/blog/${slug}`} className={styles.readMore}>
@@ -41,9 +45,9 @@ export default function BlogCard({ title, excerpt, slug, date, category, readTim
     );
 }
 
-/* TODO para estudiantes:
- * 1. Agregar una imagen al card (usar next/image)
- * 2. Agregar prop para el autor
- * 3. Mejorar la animación hover
- * 4. Agregar tags/etiquetas del post
+/* Mejoras implementadas:
+ * - Prop opcional para el autor
+ * - Animación de entrada y hover mejorado (ver BlogCard.module.scss)
+ *
+ * Pendiente: imagen con next/image (las imágenes de posts.json aún no existen en /public)
  */

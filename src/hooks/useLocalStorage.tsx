@@ -1,111 +1,98 @@
-// import { useState, useEffect } from 'react';
+'use client';
 
-/* 
- * EJERCICIO: Crear custom hook useLocalStorage
- * 
- * CONCEPTOS A APRENDER:
- * - Custom Hooks: Reutilizar lógica de hooks
- * - useState y useEffect combinados
- * - localStorage API
- * - Generics en TypeScript
- * 
- * OBJETIVO:
- * Crear un hook que funcione como useState pero que persista
- * el valor en localStorage automáticamente.
- * 
- * PASOS A SEGUIR:
- * 
- * 1. Crear la función useLocalStorage con generics
- *    - Parámetros: key (string), initialValue (T)
- *    - Retorno: [value, setValue] como useState
- * 
- * 2. Implementar useState para el valor
- *    - Valor inicial: leer de localStorage o usar initialValue
- *    - Manejar errores de parsing JSON
- * 
- * 3. Implementar useEffect para guardar en localStorage
- *    - Ejecutar cuando cambie el valor
- *    - Convertir a JSON antes de guardar
- * 
- * 4. Retornar el valor y la función setter
+import { useCallback, useEffect, useState } from 'react';
+
+/*
+ * Custom hook useLocalStorage
+ *
+ * Funciona como useState, pero persiste el valor en localStorage.
+ *
+ * Compatible con SSR: en el servidor (y en el primer render del cliente)
+ * se usa `initialValue`, y después de montar se lee el valor guardado.
+ * Así el HTML del servidor y el del cliente coinciden (sin errores de hidratación).
+ *
+ * Bonus implementados:
+ * - Soporte SSR (verifica typeof window)
+ * - Sincronización entre pestañas con el evento `storage`
+ * - Función para remover el item de localStorage
+ * - Acepta un valor o una función (prev => next), igual que useState
  */
 
-// TODO: Implementar el custom hook
-export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T) => void] {
-    // TODO: Implementar useState con valor inicial desde localStorage
-    // const [storedValue, setStoredValue] = useState<T>(() => {
-    //   try {
-    //     const item = window.localStorage.getItem(key);
-    //     return item ? JSON.parse(item) : initialValue;
-    //   } catch (error) {
-    //     console.error(error);
-    //     return initialValue;
-    //   }
-    // });
+type SetValue<T> = (value: T | ((prev: T) => T)) => void;
 
-    // TODO: Implementar función setValue que también guarde en localStorage
-    // const setValue = (value: T) => {
-    //   try {
-    //     setStoredValue(value);
-    //     window.localStorage.setItem(key, JSON.stringify(value));
-    //   } catch (error) {
-    //     console.error(error);
-    //   }
-    // };
-
-    // TODO: Retornar el valor y la función setter
-    // return [storedValue, setValue];
-
-    // Placeholder temporal
-    throw new Error('TODO: Implementar useLocalStorage');
+function readValue<T>(key: string, fallback: T): T {
+    if (typeof window === 'undefined') return fallback;
+    try {
+        const item = window.localStorage.getItem(key);
+        return item !== null ? (JSON.parse(item) as T) : fallback;
+    } catch (error) {
+        console.error(`Error leyendo localStorage["${key}"]:`, error);
+        return fallback;
+    }
 }
 
-/* EJEMPLO DE USO:
- * 
- * function MyComponent() {
- *   const [name, setName] = useLocalStorage('userName', 'Guest');
- *   
- *   return (
- *     <div>
- *       <input 
- *         value={name} 
- *         onChange={(e) => setName(e.target.value)} 
- *       />
- *       <p>Hola, {name}!</p>
- *     </div>
- *   );
- * }
- * 
- * El valor de 'name' se guardará automáticamente en localStorage
- * y se recuperará al recargar la página.
- */
+export function useLocalStorage<T>(
+    key: string,
+    initialValue: T
+): [T, SetValue<T>, () => void] {
+    const [storedValue, setStoredValue] = useState<T>(initialValue);
+
+    // Cargar el valor guardado después de montar (solo en el cliente)
+    useEffect(() => {
+        setStoredValue(readValue(key, initialValue));
+        // initialValue se omite a propósito: solo importa en el primer render
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [key]);
+
+    // Sincronizar entre pestañas
+    useEffect(() => {
+        const handleStorage = (event: StorageEvent) => {
+            if (event.key !== key) return;
+            setStoredValue(
+                event.newValue !== null ? (JSON.parse(event.newValue) as T) : initialValue
+            );
+        };
+        window.addEventListener('storage', handleStorage);
+        return () => window.removeEventListener('storage', handleStorage);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [key]);
+
+    const setValue: SetValue<T> = useCallback(
+        (value) => {
+            setStoredValue((prev) => {
+                const next = value instanceof Function ? value(prev) : value;
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(next));
+                } catch (error) {
+                    console.error(`Error guardando localStorage["${key}"]:`, error);
+                }
+                return next;
+            });
+        },
+        [key]
+    );
+
+    const removeValue = useCallback(() => {
+        try {
+            window.localStorage.removeItem(key);
+        } catch (error) {
+            console.error(error);
+        }
+        setStoredValue(initialValue);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [key]);
+
+    return [storedValue, setValue, removeValue];
+}
 
 /* PREGUNTAS PARA REFLEXIONAR:
- * 
- * 1. ¿Por qué usar una función en useState(() => {...})?
- *    Respuesta: Para lazy initialization. La función solo se ejecuta una vez
- *    al montar el componente, evitando leer localStorage en cada render.
- * 
- * 2. ¿Qué pasa si localStorage no está disponible (SSR)?
- *    Respuesta: Causará un error. En Next.js, debes verificar si estás en el
- *    cliente (typeof window !== 'undefined') antes de usar localStorage.
- * 
- * 3. ¿Por qué usar generics <T>?
+ *
+ * 1. ¿Por qué no leemos localStorage directamente en useState(() => ...)?
+ *    Respuesta: En Next.js el componente también se renderiza en el servidor, donde
+ *    no existe window. Si el cliente renderizara un valor distinto al del servidor
+ *    habría un error de hidratación. Por eso leemos el valor en un useEffect.
+ *
+ * 2. ¿Por qué usar generics <T>?
  *    Respuesta: Para que el hook sea type-safe y funcione con cualquier tipo
  *    de dato, manteniendo la inferencia de tipos de TypeScript.
- */
-
-/* BONUS: Mejoras opcionales
- * 1. Agregar soporte para SSR (verificar typeof window)
- * 2. Sincronizar entre pestañas usando storage event
- * 3. Agregar opción para remover el item de localStorage
- * 4. Manejar valores undefined/null de manera especial
- */
-
-/* DÓNDE USAR ESTE HOOK:
- * - ThemeToggle: Guardar preferencia de tema
- * - CommentSection: Persistir comentarios
- * - Cualquier preferencia del usuario
- * - Carrito de compras
- * - Formularios (guardar borrador)
  */

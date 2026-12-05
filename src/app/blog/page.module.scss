@@ -33,4 +33,82 @@
     }
 }
 
-/* TODO para estudiantes: Agregar estilos para filtros y paginación */
+/* Filtros y búsqueda */
+.toolbar {
+    @include flex(column, flex-start, stretch);
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    @include respond-to('md') {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.search {
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    background-color: $surface;
+    color: $text-primary;
+    font-size: $font-size-base;
+    min-width: 240px;
+    @include transition(border-color, box-shadow);
+
+    &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+    }
+}
+
+.filters {
+    @include flex(row, flex-start, center);
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+}
+
+.filterButton {
+    padding: $spacing-xs $spacing-md;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    background-color: $surface;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    cursor: pointer;
+    @include transition(background-color, color, border-color);
+
+    &:hover {
+        border-color: $primary-color;
+        color: $primary-color;
+    }
+
+    &.active {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        color: white;
+    }
+}
+
+.results {
+    font-size: $font-size-sm;
+    color: $text-light;
+    margin-bottom: $spacing-lg;
+}
+
+.empty {
+    text-align: center;
+    padding: $spacing-2xl;
+    background-color: $background-gray;
+    border-radius: $radius-lg;
+}
+
+/* Paginación */
+.pagination {
+    @include flex(row, center, center);
+    gap: $spacing-lg;
+    margin-top: $spacing-2xl;
+    color: $text-secondary;
+}
